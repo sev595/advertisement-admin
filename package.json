@@ -4,17 +4,20 @@
   "private": true,
   "description": "A Strapi application",
   "scripts": {
-    "build": "strapi build",
+    "build": "node init && strapi build",
     "deploy": "strapi deploy",
     "develop": "strapi develop",
-    "start": "strapi start",
-    "strapi": "strapi"
+    "start": "node init && strapi start",
+    "strapi": "strapi",
+    "pm2:dev": "pm2 start 'npm run develop'",
+    "pm2:stop": "pm2 stop strapi-dev"
   },
   "dependencies": {
     "@strapi/plugin-cloud": "5.4.1",
     "@strapi/plugin-users-permissions": "5.4.1",
     "@strapi/strapi": "5.4.1",
     "better-sqlite3": "11.3.0",
+    "pm2": "^5.4.3",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "react-router-dom": "^6.0.0",
